@@ -1,0 +1,7 @@
+indicateur,definition,valeur,unite
+Nombre de dossiers,COUNT des lignes,1000.0,dossiers
+Nombre à mauvais risque,SUM(mauvais_risque),300.0,dossiers
+Taux de mauvais risque,SUM(mauvais_risque) / COUNT × 100,30.0,%
+Montant total nominal,SUM(montant_credit),3271258.0,unité source
+Montant moyen,AVG(montant_credit),3271.26,unité source
+Durée moyenne,AVG(duree_mois),20.9,mois
