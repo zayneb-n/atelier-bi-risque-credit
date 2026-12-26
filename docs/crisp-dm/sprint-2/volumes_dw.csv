@@ -1,0 +1,5 @@
+table_dw,lignes
+dim_profil,901
+dim_situation_financiere,386
+dim_credit,24
+fact_credit,1000
