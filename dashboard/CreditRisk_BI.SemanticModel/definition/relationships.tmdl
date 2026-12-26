@@ -1,0 +1,18 @@
+relationship 99043e15-7f99-4359-b6ff-37ee6d1ae8a3
+	fromColumn: fact_credit.id_credit
+	toColumn: dim_credit.id_credit
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0d3fc0f6-5a15-44df-a4aa-8cb8a69fbe2f
+	fromColumn: fact_credit.id_profil
+	toColumn: dim_profil.id_profil
+
+	annotation PBI_IsFromSource = FS
+
+relationship 71b41e8a-b596-4e31-af89-5274446295f1
+	fromColumn: fact_credit.id_situation
+	toColumn: dim_situation_financiere.id_situation
+
+	annotation PBI_IsFromSource = FS
+

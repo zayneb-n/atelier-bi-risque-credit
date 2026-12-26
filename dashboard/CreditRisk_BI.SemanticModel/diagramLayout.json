@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 434.11860391540142,
+            "y": 354.68426401112094
+          },
+          "nodeIndex": "dim_credit",
+          "nodeLineageTag": "0c8f8fa3-2f6c-4a82-b942-efb880e1de25",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 749.903263810697,
+            "y": 102
+          },
+          "nodeIndex": "dim_profil",
+          "nodeLineageTag": "8d2dd673-1e2e-41af-bce2-6e737e5b914e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 115.87572419278138
+          },
+          "nodeIndex": "dim_situation_financiere",
+          "nodeLineageTag": "ba3ed9e6-1a3e-46ac-89e1-1bcfc1c3c057",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 355.56736972845863,
+            "y": 0
+          },
+          "nodeIndex": "fact_credit",
+          "nodeLineageTag": "73103411-1365-4e1d-b5f8-f93712c2dae2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

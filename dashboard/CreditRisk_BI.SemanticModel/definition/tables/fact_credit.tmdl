@@ -1,0 +1,153 @@
+table fact_credit
+	lineageTag: 73103411-1365-4e1d-b5f8-f93712c2dae2
+
+	/// Nombre de dossiers distincts dans le contexte de filtre.
+	measure 'Nombre de dossiers' = DISTINCTCOUNT('fact_credit'[id_dossier])
+		formatString: #,0
+		lineageTag: 93cf07ca-e615-5180-8013-edfa4b84d102
+
+	/// Dossiers classés à bon risque dans la source.
+	measure 'Bons risques' = COALESCE(CALCULATE([Nombre de dossiers], KEEPFILTERS('fact_credit'[mauvais_risque] = 0)), 0)
+		formatString: #,0
+		lineageTag: 79bd0697-9a42-576e-8989-c5bd4f377376
+
+	/// Dossiers classés à mauvais risque dans la source.
+	measure 'Mauvais risques' = COALESCE(CALCULATE([Nombre de dossiers], KEEPFILTERS('fact_credit'[mauvais_risque] = 1)), 0)
+		formatString: #,0
+		lineageTag: cb619698-83b5-5a64-9f3b-594e4a44c24e
+
+	/// Part des dossiers à mauvais risque, et non défaut observé à un horizon temporel.
+	measure 'Taux de mauvais risque' = DIVIDE([Mauvais risques], [Nombre de dossiers])
+		formatString: 0.0%
+		lineageTag: e71ba0bb-6c07-5960-98b6-cc090d213948
+
+	/// Somme des montants dans l’unité historique source.
+	measure 'Montant total' = SUM('fact_credit'[montant_credit])
+		formatString: #,0
+		lineageTag: 9d750ee2-7541-5fd8-a7e0-d1d13d39f451
+
+	/// Montant moyen par dossier dans l’unité source.
+	measure 'Montant moyen' = DIVIDE([Montant total], [Nombre de dossiers])
+		formatString: #,0.00
+		lineageTag: cb9059dc-8a78-50d8-8c9b-319f77621283
+
+	/// Montant médian dans l’unité source.
+	measure 'Montant médian' = MEDIAN('fact_credit'[montant_credit])
+		formatString: #,0.00
+		lineageTag: 05930fea-fcbe-5382-9781-71c15bf43ed4
+
+	/// Durée moyenne du crédit en mois.
+	measure 'Durée moyenne' = AVERAGE('fact_credit'[duree_mois])
+		formatString: 0.0
+		lineageTag: 62a89880-9a6e-5343-abc0-ba0461f81963
+
+	/// Montant associé aux dossiers à mauvais risque, non assimilable à une perte.
+	measure 'Montant mauvais risque' = CALCULATE([Montant total], KEEPFILTERS('fact_credit'[mauvais_risque] = 1))
+		formatString: #,0
+		lineageTag: 8bf5566c-ef45-5703-992e-a9ee5c8c7424
+
+	/// Part du montant des dossiers à mauvais risque.
+	measure 'Part montant mauvais risque' = DIVIDE([Montant mauvais risque], [Montant total])
+		formatString: 0.0%
+		lineageTag: bc9e6bf6-e9da-5f8b-9093-2568b38afdf2
+
+	/// Âge moyen calculé au grain du dossier.
+	measure 'Âge moyen' = AVERAGEX('fact_credit', RELATED('dim_profil'[age]))
+		formatString: 0.0
+		lineageTag: ca3a4bce-6ffd-52f5-80ba-6f048a4decf3
+
+	column id_dossier
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e5c6334-ee1f-419e-ad2e-19d2d00c66b9
+		summarizeBy: none
+		sourceColumn: id_dossier
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_profil
+		dataType: int64
+		formatString: 0
+		lineageTag: e50e5b24-9245-4284-a5cd-087c954e8590
+		summarizeBy: none
+		sourceColumn: id_profil
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_situation
+		dataType: int64
+		formatString: 0
+		lineageTag: d20ad01a-26aa-41c2-867d-dd8162ea9a99
+		summarizeBy: none
+		sourceColumn: id_situation
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_credit
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bc28d5f-8ac0-47ec-a98f-274f72e7f025
+		summarizeBy: none
+		sourceColumn: id_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant_credit
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d3a48fe-28c2-4d21-a64f-706f41ce8b26
+		summarizeBy: sum
+		sourceColumn: montant_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column duree_mois
+		dataType: int64
+		formatString: 0
+		lineageTag: ee54de26-18c0-4caf-a480-ac0ac965f868
+		summarizeBy: sum
+		sourceColumn: duree_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column taux_echeance
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fb7064a-3735-4d2a-8077-5d8c90c9cd64
+		summarizeBy: none
+		sourceColumn: taux_echeance
+
+		annotation SummarizationSetBy = Automatic
+
+	column mauvais_risque
+		dataType: int64
+		formatString: 0
+		lineageTag: 60be56be-20db-4be7-9eb2-41b470c43462
+		summarizeBy: none
+		sourceColumn: mauvais_risque
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe_risque = SWITCH([mauvais_risque], 0, "Bon risque", 1, "Mauvais risque", BLANK())
+		dataType: string
+		lineageTag: b56788f2-9d51-5764-bae1-e872df42d729
+		summarizeBy: none
+
+	column tranche_duree = SWITCH(TRUE(), [duree_mois] <= 12, "01–12 mois", [duree_mois] <= 24, "13–24 mois", [duree_mois] <= 36, "25–36 mois", "37 mois et plus")
+		dataType: string
+		lineageTag: 5a0327d9-4af0-55ef-b950-7009c60659d3
+		summarizeBy: none
+
+	partition fact_credit = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-orange-tooth-bhmaixet.c-10.eu-central-1.aws.neon.tech", "creditrisk_dw"),
+				    creditrisk_fact_credit = Source{[Schema="creditrisk",Item="fact_credit"]}[Data]
+				in
+				    creditrisk_fact_credit
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

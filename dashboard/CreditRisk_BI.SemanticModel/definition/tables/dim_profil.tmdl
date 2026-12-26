@@ -1,0 +1,153 @@
+table dim_profil
+	lineageTag: 8d2dd673-1e2e-41af-bce2-6e737e5b914e
+
+	column id_profil
+		dataType: int64
+		formatString: 0
+		lineageTag: 16dfa436-5046-4aba-be7a-c84c4822767a
+		summarizeBy: none
+		sourceColumn: id_profil
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: b4ad179c-6007-4806-b3f3-979e6f551fcd
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column statut_sexe_code
+		dataType: string
+		lineageTag: d64d28b3-3e48-4e9d-a312-c7d6b7752fe9
+		summarizeBy: none
+		sourceColumn: statut_sexe_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column statut_sexe
+		dataType: string
+		lineageTag: b65cadea-6e28-43f9-ac07-77e1f79bd2bf
+		summarizeBy: none
+		sourceColumn: statut_sexe
+
+		annotation SummarizationSetBy = Automatic
+
+	column logement_code
+		dataType: string
+		lineageTag: e8697cf1-5953-47b2-837a-65d1d36cb2be
+		summarizeBy: none
+		sourceColumn: logement_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column logement
+		dataType: string
+		lineageTag: 644eebce-5b8a-4e78-b1a2-8cdb0e495b16
+		summarizeBy: none
+		sourceColumn: logement
+
+		annotation SummarizationSetBy = Automatic
+
+	column anciennete_residence
+		dataType: int64
+		formatString: 0
+		lineageTag: b81fee7a-01d1-40b1-947c-b14f714185dd
+		summarizeBy: none
+		sourceColumn: anciennete_residence
+
+		annotation SummarizationSetBy = Automatic
+
+	column anciennete_emploi_code
+		dataType: string
+		lineageTag: 5e04fcc6-d229-4b6c-8b3e-560f3bf3278c
+		summarizeBy: none
+		sourceColumn: anciennete_emploi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column anciennete_emploi
+		dataType: string
+		lineageTag: 31a9bd08-563d-42fb-8688-f2ccc6d9f550
+		summarizeBy: none
+		sourceColumn: anciennete_emploi
+
+		annotation SummarizationSetBy = Automatic
+
+	column emploi_code
+		dataType: string
+		lineageTag: 87476c89-3e52-44bd-b4af-091bfe29b923
+		summarizeBy: none
+		sourceColumn: emploi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column emploi
+		dataType: string
+		lineageTag: f3a3c454-3344-437b-8085-50b7c25696b9
+		summarizeBy: none
+		sourceColumn: emploi
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_personnes_charge
+		dataType: int64
+		formatString: 0
+		lineageTag: cbe91ed2-434f-497e-aa50-0a0cd16c98ef
+		summarizeBy: none
+		sourceColumn: nb_personnes_charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column telephone_code
+		dataType: string
+		lineageTag: 1b8acd06-706a-41ba-a527-a244e6869e29
+		summarizeBy: none
+		sourceColumn: telephone_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column telephone
+		dataType: string
+		lineageTag: 563a313b-c14e-4390-a4d4-cf891df35c69
+		summarizeBy: none
+		sourceColumn: telephone
+
+		annotation SummarizationSetBy = Automatic
+
+	column travailleur_etranger_code
+		dataType: string
+		lineageTag: 54663bdf-d73a-4695-ba84-f6f68e4071bc
+		summarizeBy: none
+		sourceColumn: travailleur_etranger_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column travailleur_etranger
+		dataType: string
+		lineageTag: 14f3a0ee-4ba2-48a6-ae65-91971adbe46f
+		summarizeBy: none
+		sourceColumn: travailleur_etranger
+
+		annotation SummarizationSetBy = Automatic
+
+	column tranche_age = SWITCH(TRUE(), [age] < 30, "18–29 ans", [age] < 40, "30–39 ans", [age] < 50, "40–49 ans", [age] < 60, "50–59 ans", "60 ans et plus")
+		dataType: string
+		lineageTag: 41128bd7-ca09-5e3a-a143-7c4b60204c54
+		summarizeBy: none
+
+	partition dim_profil = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-orange-tooth-bhmaixet.c-10.eu-central-1.aws.neon.tech", "creditrisk_dw"),
+				    creditrisk_dim_profil = Source{[Schema="creditrisk",Item="dim_profil"]}[Data]
+				in
+				    creditrisk_dim_profil
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

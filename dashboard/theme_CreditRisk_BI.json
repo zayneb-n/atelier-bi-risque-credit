@@ -1,0 +1,229 @@
+{
+  "name": "CreditRisk BI",
+  "dataColors": [
+    "#256D85",
+    "#C45B4C",
+    "#183A5A",
+    "#79A9B3",
+    "#D9A441",
+    "#65758B",
+    "#7A6A9C",
+    "#A2B6A5"
+  ],
+  "background": "#F4F7FA",
+  "foreground": "#183A5A",
+  "tableAccent": "#256D85",
+  "good": "#256D85",
+  "neutral": "#D9A441",
+  "bad": "#C45B4C",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 28,
+      "color": "#183A5A"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#183A5A"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#183A5A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 16,
+            "fontColor": {
+              "solid": {
+                "color": "#183A5A"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 32,
+            "color": {
+              "solid": {
+                "color": "#183A5A"
+              }
+            },
+            "labelDisplayUnits": 1
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "barChart": {
+      "*": {
+        "categoryAxis": [
+          {
+            "fontSize": 13
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 12
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "fontSize": 13,
+            "labelDisplayUnits": 1
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "categoryAxis": [
+          {
+            "fontSize": 13
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 12
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "fontSize": 13,
+            "labelDisplayUnits": 1
+          }
+        ]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "categoryAxis": [
+          {
+            "fontSize": 13
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 12
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "fontSize": 13,
+            "labelDisplayUnits": 1
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "categoryAxis": [
+          {
+            "fontSize": 13
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 12
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "fontSize": 13,
+            "labelDisplayUnits": 1
+          }
+        ]
+      }
+    },
+    "donutChart": {
+      "*": {
+        "legend": [
+          {
+            "show": true,
+            "position": "BottomCenter",
+            "fontSize": 14
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "fontSize": 14
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontSize": 14
+          }
+        ],
+        "items": [
+          {
+            "textSize": 14
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontSize": 13
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 13
+          }
+        ]
+      }
+    }
+  }
+}

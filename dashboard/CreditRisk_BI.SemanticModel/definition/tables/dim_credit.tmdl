@@ -1,0 +1,57 @@
+table dim_credit
+	lineageTag: 0c8f8fa3-2f6c-4a82-b942-efb880e1de25
+
+	column id_credit
+		dataType: int64
+		formatString: 0
+		lineageTag: c9ad37bd-1cbb-46f6-a56a-e07fd6d574c6
+		summarizeBy: none
+		sourceColumn: id_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column motif_credit_code
+		dataType: string
+		lineageTag: e5fd7144-8d9a-47fc-891c-749c343dbc7b
+		summarizeBy: none
+		sourceColumn: motif_credit_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column motif_credit
+		dataType: string
+		lineageTag: 20a50b77-6b9a-4967-815c-d6f428afd7cc
+		summarizeBy: none
+		sourceColumn: motif_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column garants_code
+		dataType: string
+		lineageTag: b49abb4a-9a22-4bdb-b95f-a81e2c15167b
+		summarizeBy: none
+		sourceColumn: garants_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column garants
+		dataType: string
+		lineageTag: e1e360c2-4923-4d39-ade8-f9a7a61231ae
+		summarizeBy: none
+		sourceColumn: garants
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_credit = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-orange-tooth-bhmaixet.c-10.eu-central-1.aws.neon.tech", "creditrisk_dw"),
+				    creditrisk_dim_credit = Source{[Schema="creditrisk",Item="dim_credit"]}[Data]
+				in
+				    creditrisk_dim_credit
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+DEFINE
+    /// Nombre de dossiers distincts dans le contexte de filtre.
+    MEASURE 'fact_credit'[Nombre de dossiers] =
+        DISTINCTCOUNT('fact_credit'[id_dossier])
+
+    /// Dossiers associés à la classe historique de bon risque.
+    MEASURE 'fact_credit'[Bons risques] =
+        COALESCE(
+            CALCULATE([Nombre de dossiers], KEEPFILTERS('fact_credit'[mauvais_risque] = 0)),
+            0
+        )
+
+    /// Dossiers associés à la classe historique de mauvais risque.
+    MEASURE 'fact_credit'[Mauvais risques] =
+        COALESCE(
+            CALCULATE([Nombre de dossiers], KEEPFILTERS('fact_credit'[mauvais_risque] = 1)),
+            0
+        )
+
+    /// Proportion des dossiers classés à mauvais risque.
+    MEASURE 'fact_credit'[Taux de mauvais risque] =
+        DIVIDE([Mauvais risques], [Nombre de dossiers])
+
+    /// Somme des montants dans l'unité historique du jeu de données.
+    MEASURE 'fact_credit'[Montant total] =
+        SUM('fact_credit'[montant_credit])
+
+    /// Montant par dossier dans l'unité source.
+    MEASURE 'fact_credit'[Montant moyen] =
+        DIVIDE([Montant total], [Nombre de dossiers])
+
+    /// Montant médian des dossiers.
+    MEASURE 'fact_credit'[Montant médian] =
+        MEDIAN('fact_credit'[montant_credit])
+
+    /// Durée moyenne du crédit en mois.
+    MEASURE 'fact_credit'[Durée moyenne] =
+        AVERAGE('fact_credit'[duree_mois])
+
+    /// Montant des dossiers classés à mauvais risque, sans assimilation à une perte.
+    MEASURE 'fact_credit'[Montant mauvais risque] =
+        CALCULATE([Montant total], KEEPFILTERS('fact_credit'[mauvais_risque] = 1))
+
+    /// Part du montant associée aux dossiers à mauvais risque.
+    MEASURE 'fact_credit'[Part montant mauvais risque] =
+        DIVIDE([Montant mauvais risque], [Montant total])
+
+    /// Âge moyen pondéré par les dossiers, plutôt que par les profils dédupliqués.
+    MEASURE 'fact_credit'[Âge moyen] =
+        AVERAGEX('fact_credit', RELATED('dim_profil'[age]))
+
+EVALUATE
+    ROW(
+        "Dossiers", [Nombre de dossiers],
+        "Bons risques", [Bons risques],
+        "Mauvais risques", [Mauvais risques],
+        "Taux (% exprimé en proportion)", [Taux de mauvais risque],
+        "Montant total", [Montant total],
+        "Montant moyen", [Montant moyen],
+        "Montant médian", [Montant médian],
+        "Durée moyenne (mois)", [Durée moyenne],
+        "Montant mauvais risque", [Montant mauvais risque],
+        "Part montant mauvais risque", [Part montant mauvais risque],
+        "Âge moyen", [Âge moyen]
+    )

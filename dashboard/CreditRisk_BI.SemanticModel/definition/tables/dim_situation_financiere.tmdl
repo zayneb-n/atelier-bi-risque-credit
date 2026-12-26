@@ -1,0 +1,114 @@
+table dim_situation_financiere
+	lineageTag: ba3ed9e6-1a3e-46ac-89e1-1bcfc1c3c057
+
+	column id_situation
+		dataType: int64
+		formatString: 0
+		lineageTag: acdbd68a-bb28-44b6-b286-75c9b6adde76
+		summarizeBy: none
+		sourceColumn: id_situation
+
+		annotation SummarizationSetBy = Automatic
+
+	column compte_courant_code
+		dataType: string
+		lineageTag: 0e4e8ce5-d0a5-4857-a332-6c7f8e6434bf
+		summarizeBy: none
+		sourceColumn: compte_courant_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column compte_courant
+		dataType: string
+		lineageTag: e950a8b0-708c-4164-87df-b5c8a454c831
+		summarizeBy: none
+		sourceColumn: compte_courant
+
+		annotation SummarizationSetBy = Automatic
+
+	column historique_credit_code
+		dataType: string
+		lineageTag: 294cbd6e-aa95-4593-ba33-508d03a85409
+		summarizeBy: none
+		sourceColumn: historique_credit_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column historique_credit
+		dataType: string
+		lineageTag: 44c977fb-041d-4a7f-9dc8-f27835347b63
+		summarizeBy: none
+		sourceColumn: historique_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column epargne_code
+		dataType: string
+		lineageTag: 6f6dc22f-7ca3-410f-85b7-0499fbbdb7d9
+		summarizeBy: none
+		sourceColumn: epargne_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column epargne
+		dataType: string
+		lineageTag: cd1a0817-f8b9-4fb1-ba07-0d03d038e75c
+		summarizeBy: none
+		sourceColumn: epargne
+
+		annotation SummarizationSetBy = Automatic
+
+	column patrimoine_code
+		dataType: string
+		lineageTag: c62799f9-759c-45af-850c-68c1f32a0f4e
+		summarizeBy: none
+		sourceColumn: patrimoine_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column patrimoine
+		dataType: string
+		lineageTag: f2b6dd4d-3926-4d6a-b38e-78157694e848
+		summarizeBy: none
+		sourceColumn: patrimoine
+
+		annotation SummarizationSetBy = Automatic
+
+	column autres_echeances_code
+		dataType: string
+		lineageTag: bac49e88-1b1d-42e3-b180-9a143732bb73
+		summarizeBy: none
+		sourceColumn: autres_echeances_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column autres_echeances
+		dataType: string
+		lineageTag: 0bf13895-896f-4d26-9e2a-757c2699066d
+		summarizeBy: none
+		sourceColumn: autres_echeances
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_credits_existants
+		dataType: int64
+		formatString: 0
+		lineageTag: bdd3f2f5-0a08-4384-b946-d6e3f9e60d48
+		summarizeBy: none
+		sourceColumn: nb_credits_existants
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_situation_financiere = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-orange-tooth-bhmaixet.c-10.eu-central-1.aws.neon.tech", "creditrisk_dw"),
+				    creditrisk_dim_situation_financiere = Source{[Schema="creditrisk",Item="dim_situation_financiere"]}[Data]
+				in
+				    creditrisk_dim_situation_financiere
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
