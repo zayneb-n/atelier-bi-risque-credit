@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2ffb63c1d1694c5ab4b3",
   "position": {
     "x": 1280,
     "y": 130,
     "z": 4000,
-    "width": 608,
     "height": 96,
+    "width": 608,
     "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_profil.logement",
-              "nativeQueryRef": "logement"
+              "nativeQueryRef": "logement",
+              "active": true
             }
           ]
         }
@@ -161,6 +161,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

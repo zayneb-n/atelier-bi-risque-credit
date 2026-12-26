@@ -1,0 +1,28 @@
+table importance_variables
+	lineageTag: 43df934c-bdfd-5d28-87aa-e97aa939816b
+
+	/// Baisse moyenne de l’AUC par permutation sur le test global du Sprint 4.
+	measure 'Importance AUC' = SUM('importance_variables'[importance_auc])
+		formatString: 0.000
+		lineageTag: 20f5a430-2061-5a1e-9f78-e23cfd7cbf95
+
+	column variable
+		dataType: string
+		lineageTag: ab66ff7e-2298-5a87-b432-95ecacc0e9aa
+		summarizeBy: none
+		sourceColumn: variable
+
+	column importance_auc
+		dataType: double
+		formatString: 0.000
+		lineageTag: 234182a6-d52c-57fb-83c0-3f1df2299e97
+		summarizeBy: none
+		sourceColumn: importance_auc
+
+	partition importance_variables = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [variable = text, importance_auc = number], {{"Compte courant", 0.10425396825396813}, {"Durée du crédit", 0.032587301587301505}, {"Montant du crédit", 0.026285714285714194}, {"Historique de crédit", 0.022460317460317365}, {"Motif du crédit", 0.020650793650793555}})
+				in
+				    Source

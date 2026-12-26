@@ -147,7 +147,5 @@ table dim_profil
 				in
 				    creditrisk_dim_profil
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

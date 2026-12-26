@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c7029e22d9e6b2f98959",
   "position": {
     "x": 32,
     "y": 718,
     "z": 39000,
-    "width": 780,
     "height": 294,
+    "width": 780,
     "tabOrder": 39000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -30,24 +29,6 @@
               "queryRef": "fact_credit.tranche_duree",
               "nativeQueryRef": "tranche_duree",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_credit"
-                    }
-                  },
-                  "Property": "Taux de mauvais risque"
-                }
-              },
-              "queryRef": "fact_credit.Taux de mauvais risque",
-              "nativeQueryRef": "Taux de mauvais risque"
             }
           ]
         },
@@ -82,6 +63,24 @@
               "nativeQueryRef": "Mauvais risques"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_credit"
+                    }
+                  },
+                  "Property": "Taux de mauvais risque"
+                }
+              },
+              "queryRef": "fact_credit.Taux de mauvais risque",
+              "nativeQueryRef": "Taux de mauvais risque"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -99,8 +98,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -273,6 +271,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

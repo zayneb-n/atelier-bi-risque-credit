@@ -16,3 +16,9 @@ relationship 71b41e8a-b596-4e31-af89-5274446295f1
 
 	annotation PBI_IsFromSource = FS
 
+relationship 05231abc-0bce-7b87-8178-1e0bd1e2cb29
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_credit.id_dossier
+	toColumn: fact_scoring.id_dossier
+

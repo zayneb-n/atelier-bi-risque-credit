@@ -108,7 +108,5 @@ table dim_situation_financiere
 				in
 				    creditrisk_dim_situation_financiere
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

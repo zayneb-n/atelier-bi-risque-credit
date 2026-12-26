@@ -63,3 +63,62 @@ EVALUATE
         "Part montant mauvais risque", [Part montant mauvais risque],
         "Âge moyen", [Âge moyen]
     )
+
+// Sprint 5 — Scoring et évaluation sur le test indépendant
+
+// Dossiers associés à un score, tous segments.
+Dossiers scorés = COALESCE(DISTINCTCOUNT('fact_scoring'[id_dossier]), 0)
+
+// Prédictions positives au seuil du modèle.
+Dossiers signalés = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+
+// Part des dossiers signalés par le modèle.
+Taux de signalement = DIVIDE([Dossiers signalés], [Dossiers scorés])
+
+// Score historique estimé, non calibré, sur 100.
+Score moyen = AVERAGE('fact_scoring'[score_risque])
+
+// Seuil de classification du modèle.
+Seuil scoring = SELECTEDVALUE('fact_scoring'[seuil])
+
+// Effectif du test indépendant dans le contexte de filtre.
+Dossiers test = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"))
+
+// Mauvais risques historiques correctement signalés.
+Test vrais positifs = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 1), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+
+// Bons risques correctement non signalés.
+Test vrais négatifs = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 0), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 0))
+
+// Bons risques signalés.
+Test faux positifs = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 0), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+
+// Mauvais risques non détectés.
+Test faux négatifs = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 1), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 0))
+
+// Dossiers de test classés comme bons.
+Prédits bons (test) = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 0))
+
+// Dossiers de test classés comme mauvais.
+Prédits mauvais (test) = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+
+// Part des mauvais risques de test détectés.
+Rappel test = DIVIDE([Test vrais positifs], [Test vrais positifs] + [Test faux négatifs])
+
+// Part des alertes de test correspondant à un mauvais risque.
+Précision test = DIVIDE([Test vrais positifs], [Test vrais positifs] + [Test faux positifs])
+
+// Proportion correcte sur le test.
+Accuracy test = DIVIDE([Test vrais positifs] + [Test vrais négatifs], [Dossiers test])
+
+// Moyenne harmonique précision-rappel sur le test.
+F1 test = DIVIDE(2 * [Test vrais positifs], 2 * [Test vrais positifs] + [Test faux positifs] + [Test faux négatifs])
+
+// AUC ROC par comparaison des paires positives et négatives du test, avec demi-crédit pour égalités.
+AUC test = VAR Positifs = CALCULATETABLE(SELECTCOLUMNS('fact_scoring', "ScorePos", 'fact_scoring'[probabilite_mauvais_risque]), KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 1)) VAR Negatifs = CALCULATETABLE(SELECTCOLUMNS('fact_scoring', "ScoreNeg", 'fact_scoring'[probabilite_mauvais_risque]), KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 0)) VAR Concordance = SUMX(Positifs, VAR S = [ScorePos] RETURN SUMX(Negatifs, IF(S > [ScoreNeg], 1, IF(S = [ScoreNeg], 0.5, 0)))) RETURN DIVIDE(Concordance, COUNTROWS(Positifs) * COUNTROWS(Negatifs))
+
+// Colonne calculée fact_scoring
+tranche_score = SWITCH(TRUE(), [score_risque] < 10, "00–<10", [score_risque] < 20, "10–<20", [score_risque] < 30, "20–<30", [score_risque] < 40, "30–<40", [score_risque] < 50, "40–<50", [score_risque] < 60, "50–<60", [score_risque] < 70, "60–<70", [score_risque] < 80, "70–<80", [score_risque] < 90, "80–<90", "90–100")
+
+// Table de référence des importances globales
+Importance AUC = SUM('importance_variables'[importance_auc])

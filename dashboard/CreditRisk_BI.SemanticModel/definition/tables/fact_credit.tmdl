@@ -114,7 +114,7 @@ table fact_credit
 		dataType: int64
 		formatString: 0
 		lineageTag: 7fb7064a-3735-4d2a-8077-5d8c90c9cd64
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: taux_echeance
 
 		annotation SummarizationSetBy = Automatic
@@ -123,7 +123,7 @@ table fact_credit
 		dataType: int64
 		formatString: 0
 		lineageTag: 60be56be-20db-4be7-9eb2-41b470c43462
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: mauvais_risque
 
 		annotation SummarizationSetBy = Automatic
@@ -146,8 +146,6 @@ table fact_credit
 				    creditrisk_fact_credit = Source{[Schema="creditrisk",Item="fact_credit"]}[Data]
 				in
 				    creditrisk_fact_credit
-
-	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

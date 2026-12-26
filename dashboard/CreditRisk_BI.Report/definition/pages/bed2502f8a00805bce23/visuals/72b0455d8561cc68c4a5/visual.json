@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "72b0455d8561cc68c4a5",
   "position": {
     "x": 18,
     "y": 1031,
     "z": 13000,
-    "width": 1880,
     "height": 43,
+    "width": 1880,
     "tabOrder": 13000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -20,15 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source : German Credit Data (UCI). Les classes sont des catégories historiques de risque, pas des défauts observés.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
-                      "color": "#536579"
-                    }
+                    "value": ""
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }
@@ -127,6 +120,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

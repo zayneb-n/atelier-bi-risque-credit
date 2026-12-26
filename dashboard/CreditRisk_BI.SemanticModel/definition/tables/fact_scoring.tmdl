@@ -1,0 +1,168 @@
+table fact_scoring
+	lineageTag: 8f414f4a-6798-4ad5-9347-31e54025aad2
+
+	/// Dossiers associés à un score, tous segments.
+	measure 'Dossiers scorés' = COALESCE(DISTINCTCOUNT('fact_scoring'[id_dossier]), 0)
+		formatString: #,0
+		lineageTag: b52ce73e-4798-555a-b415-3de737c25769
+
+	/// Prédictions positives au seuil du modèle.
+	measure 'Dossiers signalés' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+		formatString: #,0
+		lineageTag: a579110d-a384-5d6f-87b1-185430c1395b
+
+	/// Part des dossiers signalés par le modèle.
+	measure 'Taux de signalement' = DIVIDE([Dossiers signalés], [Dossiers scorés])
+		formatString: 0.0%
+		lineageTag: 27c5332f-dc85-579b-9700-4f6d84d99c21
+
+	/// Score historique estimé, non calibré, sur 100.
+	measure 'Score moyen' = AVERAGE('fact_scoring'[score_risque])
+		formatString: 0.00
+		lineageTag: b3344e59-5191-594d-8b74-50d5b458e250
+
+	/// Seuil de classification du modèle.
+	measure 'Seuil scoring' = SELECTEDVALUE('fact_scoring'[seuil])
+		formatString: 0.00
+		lineageTag: 7097a471-5691-56db-aa71-0a16370c7d04
+
+	/// Effectif du test indépendant dans le contexte de filtre.
+	measure 'Dossiers test' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"))
+		formatString: #,0
+		lineageTag: f278d026-5a0c-5253-b34b-da61640623bf
+
+	/// Mauvais risques historiques correctement signalés.
+	measure 'Test vrais positifs' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 1), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+		formatString: #,0
+		lineageTag: b3f5ba71-7b8c-5196-8841-b9883122fb2d
+
+	/// Bons risques correctement non signalés.
+	measure 'Test vrais négatifs' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 0), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 0))
+		formatString: #,0
+		lineageTag: 8260f757-21e8-5fbc-9432-cdb90298b323
+
+	/// Bons risques signalés.
+	measure 'Test faux positifs' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 0), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+		formatString: #,0
+		lineageTag: 6c55a956-6ecf-5b23-ba4d-77f1b5c797e8
+
+	/// Mauvais risques non détectés.
+	measure 'Test faux négatifs' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 1), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 0))
+		formatString: #,0
+		lineageTag: 192c3356-c2ef-5c50-9abd-fd37015053d4
+
+	/// Dossiers de test classés comme bons.
+	measure 'Prédits bons (test)' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 0))
+		formatString: #,0
+		lineageTag: 950de789-366b-53f7-a9bd-4ca6e76fde11
+
+	/// Dossiers de test classés comme mauvais.
+	measure 'Prédits mauvais (test)' = CALCULATE([Dossiers scorés], KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_scoring'[prediction_mauvais_risque] = 1))
+		formatString: #,0
+		lineageTag: 74502ac3-b311-5740-9b4a-6d3e8903a12d
+
+	/// Part des mauvais risques de test détectés.
+	measure 'Rappel test' = DIVIDE([Test vrais positifs], [Test vrais positifs] + [Test faux négatifs])
+		formatString: 0.0%
+		lineageTag: fe46ed41-a2f3-555a-923f-36c067a3407d
+
+	/// Part des alertes de test correspondant à un mauvais risque.
+	measure 'Précision test' = DIVIDE([Test vrais positifs], [Test vrais positifs] + [Test faux positifs])
+		formatString: 0.0%
+		lineageTag: f845a583-7289-58bb-9e2c-f5028fd35b0d
+
+	/// Proportion correcte sur le test.
+	measure 'Accuracy test' = DIVIDE([Test vrais positifs] + [Test vrais négatifs], [Dossiers test])
+		formatString: 0.0%
+		lineageTag: f431061b-48e5-562f-b220-2134882f7fd5
+
+	/// Moyenne harmonique précision-rappel sur le test.
+	measure 'F1 test' = DIVIDE(2 * [Test vrais positifs], 2 * [Test vrais positifs] + [Test faux positifs] + [Test faux négatifs])
+		formatString: 0.000
+		lineageTag: cc1a60b7-dadc-5c86-aca1-f634bd6ea621
+
+	/// AUC ROC par comparaison des paires positives et négatives du test, avec demi-crédit pour égalités.
+	measure 'AUC test' = VAR Positifs = CALCULATETABLE(SELECTCOLUMNS('fact_scoring', "ScorePos", 'fact_scoring'[probabilite_mauvais_risque]), KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 1)) VAR Negatifs = CALCULATETABLE(SELECTCOLUMNS('fact_scoring', "ScoreNeg", 'fact_scoring'[probabilite_mauvais_risque]), KEEPFILTERS('fact_scoring'[segment_evaluation] = "test_independant"), KEEPFILTERS('fact_credit'[mauvais_risque] = 0)) VAR Concordance = SUMX(Positifs, VAR S = [ScorePos] RETURN SUMX(Negatifs, IF(S > [ScoreNeg], 1, IF(S = [ScoreNeg], 0.5, 0)))) RETURN DIVIDE(Concordance, COUNTROWS(Positifs) * COUNTROWS(Negatifs))
+		formatString: 0.000
+		lineageTag: d94d7b90-9bd0-5092-922d-dd308d39a48b
+
+	column id_dossier
+		dataType: int64
+		formatString: 0
+		lineageTag: af0912e0-ee3a-421d-bcad-b87ba7ce87c7
+		summarizeBy: none
+		sourceColumn: id_dossier
+
+		annotation SummarizationSetBy = Automatic
+
+	column probabilite_mauvais_risque
+		dataType: double
+		lineageTag: c8ead1fd-5a82-4a88-bf26-f77f997a763b
+		summarizeBy: none
+		sourceColumn: probabilite_mauvais_risque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_risque
+		dataType: double
+		lineageTag: 1fb480f6-134d-4a36-b35e-7ec8c05e0b50
+		summarizeBy: none
+		sourceColumn: score_risque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prediction_mauvais_risque
+		dataType: int64
+		formatString: 0
+		lineageTag: b499fc38-059b-46f6-800f-fa2ce27fae7c
+		summarizeBy: none
+		sourceColumn: prediction_mauvais_risque
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_evaluation
+		dataType: string
+		lineageTag: 0aeac184-22ee-4247-9629-fdc21f99f260
+		summarizeBy: none
+		sourceColumn: segment_evaluation
+
+		annotation SummarizationSetBy = Automatic
+
+	column modele
+		dataType: string
+		lineageTag: 56d61627-f569-471d-8dc4-b54608aca766
+		summarizeBy: none
+		sourceColumn: modele
+
+		annotation SummarizationSetBy = Automatic
+
+	column seuil
+		dataType: double
+		lineageTag: 8969908a-60ef-44bc-9f39-208ff3f9a12e
+		summarizeBy: none
+		sourceColumn: seuil
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tranche_score = SWITCH(TRUE(), [score_risque] < 10, "00–<10", [score_risque] < 20, "10–<20", [score_risque] < 30, "20–<30", [score_risque] < 40, "30–<40", [score_risque] < 50, "40–<50", [score_risque] < 60, "50–<60", [score_risque] < 70, "60–<70", [score_risque] < 80, "70–<80", [score_risque] < 90, "80–<90", "90–100")
+		dataType: string
+		lineageTag: f6b207af-6550-5407-8ad2-ae7ae657ef2a
+		summarizeBy: none
+
+	partition fact_scoring = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-orange-tooth-bhmaixet.c-10.eu-central-1.aws.neon.tech", "creditrisk_dw"),
+				    creditrisk_fact_scoring = Source{[Schema="creditrisk",Item="fact_scoring"]}[Data]
+				in
+				    creditrisk_fact_scoring
+
+	changedProperty = Name
+

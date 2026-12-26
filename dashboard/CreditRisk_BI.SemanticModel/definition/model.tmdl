@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["dim_credit","dim_profil","dim_situation_financiere","fact_credit"]
+annotation PBI_QueryOrder = ["dim_credit","dim_profil","dim_situation_financiere","fact_credit","fact_scoring","importance_variables"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -17,6 +17,8 @@ ref table dim_credit
 ref table dim_profil
 ref table dim_situation_financiere
 ref table fact_credit
+ref table fact_scoring
+ref table importance_variables
 
 ref cultureInfo fr-FR
 

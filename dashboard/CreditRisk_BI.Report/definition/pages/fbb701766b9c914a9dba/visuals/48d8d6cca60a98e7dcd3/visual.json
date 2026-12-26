@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "48d8d6cca60a98e7dcd3",
   "position": {
     "x": 18,
     "y": 75,
     "z": 29000,
-    "width": 1870,
     "height": 45,
+    "width": 1870,
     "tabOrder": 29000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -20,15 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Comparaison des taux et des effectifs par segment — analyse descriptive",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "19px",
-                      "color": "#536579"
-                    }
+                    "value": ""
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }
@@ -127,6 +120,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

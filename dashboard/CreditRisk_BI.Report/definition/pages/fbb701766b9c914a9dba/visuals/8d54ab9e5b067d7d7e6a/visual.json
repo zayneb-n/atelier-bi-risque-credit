@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8d54ab9e5b067d7d7e6a",
   "position": {
     "x": 18,
     "y": 1031,
     "z": 41000,
-    "width": 1880,
     "height": 43,
+    "width": 1880,
     "tabOrder": 41000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -20,15 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Les taux doivent être lus avec leurs effectifs. Les associations ne démontrent pas une causalité ni une perte financière.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
-                      "color": "#536579"
-                    }
+                    "value": ""
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }
@@ -127,6 +120,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

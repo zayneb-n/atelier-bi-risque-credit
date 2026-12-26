@@ -10,7 +10,7 @@
       "nodes": [
         {
           "location": {
-            "x": 434.11860391540142,
+            "x": 265.1186039154014,
             "y": 354.68426401112094
           },
           "nodeIndex": "dim_credit",
@@ -19,12 +19,12 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
-            "x": 749.903263810697,
-            "y": 102
+            "x": 518.903263810697,
+            "y": 257
           },
           "nodeIndex": "dim_profil",
           "nodeLineageTag": "8d2dd673-1e2e-41af-bce2-6e737e5b914e",
@@ -32,12 +32,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
           "location": {
             "x": 0,
-            "y": 115.87572419278138
+            "y": 162.87572419278138
           },
           "nodeIndex": "dim_situation_financiere",
           "nodeLineageTag": "ba3ed9e6-1a3e-46ac-89e1-1bcfc1c3c057",
@@ -45,11 +45,11 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 355.56736972845863,
+            "x": 272.56736972845863,
             "y": 0
           },
           "nodeIndex": "fact_credit",
@@ -58,7 +58,33 @@
             "height": 272,
             "width": 234
           },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 727.9032638106969,
+            "y": 0
+          },
+          "nodeIndex": "fact_scoring",
+          "nodeLineageTag": "8f414f4a-6798-4ad5-9347-31e54025aad2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1020,
+            "y": 0
+          },
+          "nodeIndex": "importance_variables",
+          "nodeLineageTag": "43df934c-bdfd-5d28-87aa-e97aa939816b",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 6
         }
       ],
       "name": "Toutes les tables",
