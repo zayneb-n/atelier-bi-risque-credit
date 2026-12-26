@@ -11,3 +11,6 @@ SQLAlchemy
 psycopg2-binary
 joblib
 python-dotenv
+psycopg[binary]>=3.2,<4
+requests
+graphviz
