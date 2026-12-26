@@ -1,0 +1,2 @@
+modele,echantillon,seuil,accuracy,precision,recall,f1,roc_auc,average_precision,brier,tn,fp,fn,tp,cout
+XGBoost,test_independant,0.14,0.57,0.4015151515151515,0.8833333333333333,0.5520833333333334,0.801547619047619,0.6794172640491214,0.15444399773481296,61,79,7,53,114
