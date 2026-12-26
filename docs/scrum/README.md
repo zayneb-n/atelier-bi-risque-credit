@@ -1,3 +1,3 @@
-# docs/scrum
+# Suivi Scrum
 
-Product Backlog, Sprint Backlogs, Sprint Reviews, rétrospectives, comptes rendus de daily et fichier Excel de suivi (burndown, vélocité).
+Le Product Backlog et les Sprint Backlogs sont gérés dans Jira. Les comptes rendus Scrum et le fichier de suivi sont destinés à Blackboard.

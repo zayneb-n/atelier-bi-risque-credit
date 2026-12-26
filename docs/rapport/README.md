@@ -1,3 +1,3 @@
-# docs/rapport
+# Rapport académique
 
-Rapport méthodologique final (PDF) et support de soutenance.
+Les rapports de sprint, le rapport final et le support de soutenance sont conservés séparément pour le dépôt sur Blackboard.
