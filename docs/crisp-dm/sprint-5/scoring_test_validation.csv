@@ -1,0 +1,2 @@
+modele,seuil,dossiers_test,tp,tn,fp,fn,recall,precision,accuracy,f1
+XGBoost,0.14,200,53,61,79,7,0.8833333333333333,0.4015151515151515,0.57,0.5520833333333334

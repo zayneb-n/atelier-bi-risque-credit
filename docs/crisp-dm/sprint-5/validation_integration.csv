@@ -1,0 +1,6 @@
+controle,resultat,statut
+Empreinte source,d557fef81c9d94789f5a80aac217bb5ee479dffe83468045629f5ab4cfbbc39e,OK
+Dossiers charges,1000,OK
+Correspondance scores CSV / Neon,1000 / 1000,OK
+Dossiers de test,200,OK
+Matrice de confusion conservee,TP=53; TN=61; FP=79; FN=7,OK
