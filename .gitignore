@@ -17,3 +17,8 @@ Thumbs.db
 
 # Office temporary files (opened Excel / Word / Power BI)
 ~$*
+
+# Secrets locaux
+.env
+.env.*
+!.env.example
