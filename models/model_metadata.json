@@ -1,0 +1,43 @@
+{
+  "modele": "XGBoost",
+  "seuil": 0.14,
+  "seed": 42,
+  "variables": [
+    "compte_courant",
+    "duree_mois",
+    "historique_credit",
+    "motif_credit",
+    "montant_credit",
+    "epargne",
+    "anciennete_emploi",
+    "taux_echeance",
+    "garants",
+    "anciennete_residence",
+    "patrimoine",
+    "autres_echeances",
+    "logement",
+    "nb_credits_existants",
+    "emploi",
+    "nb_personnes_charge",
+    "telephone"
+  ],
+  "variables_exclues": [
+    "age",
+    "statut_sexe",
+    "travailleur_etranger"
+  ],
+  "source": "UCI Statlog German Credit Data, Hans Hofmann, DOI 10.24432/C5NC77",
+  "source_sha256": "d557fef81c9d94789f5a80aac217bb5ee479dffe83468045629f5ab4cfbbc39e",
+  "taille_developpement": 800,
+  "taille_test": 200,
+  "choix": "cout hors pli 5 FN + FP, puis AUC",
+  "score": "100 * sortie predict_proba classe 1, non calibree",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  }
+}
