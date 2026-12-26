@@ -1,0 +1,22 @@
+colonne_source,variable,type_metier,description,type_python,modalites_observees,codage_uci
+Attribute1,compte_courant,Catégorielle,Situation du compte courant,object,"A11, A12, A13, A14",A11 = Solde négatif; A12 = 0 à moins de 200 DM; A13 = 200 DM ou plus / salaire; A14 = Aucun compte courant
+Attribute2,duree_mois,Numérique,Durée du crédit en mois,int64,33 valeurs distinctes,
+Attribute3,historique_credit,Catégorielle,Historique de remboursement,object,"A30, A31, A32, A33, A34",A30 = Aucun crédit / tout remboursé; A31 = Tous remboursés dans la banque; A32 = Crédits remboursés à ce jour; A33 = Retards antérieurs; A34 = Compte critique / autres crédits
+Attribute4,motif_credit,Catégorielle,Objet du crédit,object,"A40, A41, A410, A42, A43, A44, A45, A46, A48, A49",A40 = Voiture neuve; A41 = Voiture occasion; A42 = Mobilier / équipement; A43 = Radio / TV; A44 = Électroménager; A45 = Réparations; A46 = Éducation; A47 = Vacances (code incertain); A48 = Reconversion; A49 = Projet professionnel; A410 = Autres
+Attribute5,montant_credit,Numérique,Montant nominal dans l’unité historique source,int64,921 valeurs distinctes,
+Attribute6,epargne,Catégorielle ordinale,Situation de l’épargne,object,"A61, A62, A63, A64, A65",A61 = Moins de 100 DM; A62 = 100 à moins de 500 DM; A63 = 500 à moins de 1000 DM; A64 = 1000 DM ou plus; A65 = Inconnue / sans épargne
+Attribute7,anciennete_emploi,Catégorielle ordinale,Ancienneté dans l’emploi,object,"A71, A72, A73, A74, A75",A71 = Sans emploi; A72 = Moins de 1 an; A73 = 1 à moins de 4 ans; A74 = 4 à moins de 7 ans; A75 = 7 ans ou plus
+Attribute8,taux_echeance,Ordinale,Taux d’échéance codé,int64,"1, 2, 3, 4",
+Attribute9,statut_sexe,Catégorielle,Situation personnelle et sexe,object,"A91, A92, A93, A94",A91 = Homme divorcé/séparé; A92 = Femme divorcée/séparée/mariée; A93 = Homme célibataire; A94 = Homme marié/veuf; A95 = Femme célibataire
+Attribute10,garants,Catégorielle,Co-emprunteur ou garant,object,"A101, A102, A103",A101 = Aucun; A102 = Co-emprunteur; A103 = Garant
+Attribute11,anciennete_residence,Ordinale,Ancienneté résidentielle codée,int64,"1, 2, 3, 4",
+Attribute12,patrimoine,Catégorielle,Type de patrimoine,object,"A121, A122, A123, A124",A121 = Immobilier; A122 = Épargne logement / assurance vie; A123 = Véhicule ou autre; A124 = Inconnu / aucun
+Attribute13,age,Numérique,Âge en années,int64,53 valeurs distinctes,
+Attribute14,autres_echeances,Catégorielle,Autres plans de remboursement,object,"A141, A142, A143",A141 = Banque; A142 = Magasins; A143 = Aucune
+Attribute15,logement,Catégorielle,Situation de logement,object,"A151, A152, A153",A151 = Location; A152 = Propriétaire; A153 = Logé gratuitement
+Attribute16,nb_credits_existants,Numérique,Nombre de crédits existants dans cette banque,int64,"1, 2, 3, 4",
+Attribute17,emploi,Catégorielle ordinale,Catégorie professionnelle,object,"A171, A172, A173, A174",A171 = Sans emploi / non qualifié non-résident; A172 = Non qualifié résident; A173 = Qualifié / fonctionnaire; A174 = Cadre / indépendant / hautement qualifié
+Attribute18,nb_personnes_charge,Numérique,Nombre de personnes à charge,int64,"1, 2",
+Attribute19,telephone,Catégorielle,Téléphone,object,"A191, A192",A191 = Aucun; A192 = Enregistré au nom du client
+Attribute20,travailleur_etranger,Catégorielle,Statut de travailleur étranger,object,"A201, A202",A201 = Oui; A202 = Non
+Class,classe_risque,Cible,1 : bon risque ; 2 : mauvais risque,int64,"1, 2",1 = Bon risque; 2 = Mauvais risque
